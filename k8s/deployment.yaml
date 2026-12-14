@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bmi-calculator
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: bmi-calculator
+  template:
+    metadata:
+      labels:
+        app: bmi-calculator
+    spec:
+      containers:
+        - name: bmi-calculator
+          image: mizeroit/bmi-calculator:2
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "64Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
